@@ -126,3 +126,6 @@ gcloud container clusters delete todo-cluster --location europe-west3
 
 Prüfen:
 gcloud container clusters list
+
+### Interessant
+Ausgaben sind bei lediglich 0,57€. Das meiste von dieser kleinen Summe nimmt Kubernetes Kluster (GKE) ein, gerade weil es dauerthaft läuft, auch ohne Traffic. Daher immer löschen in unserem Fall.
