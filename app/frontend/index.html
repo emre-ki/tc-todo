@@ -31,16 +31,48 @@
       status.className = isError ? 'error' : '';
     }
 
+    async function send(url, options) {
+      try {
+        const res = await fetch(url, options);
+        if (!res.ok) throw new Error();
+        load();
+      } catch {
+        setStatus('Die Änderung konnte nicht gespeichert werden.', true);
+      }
+    }
+
+    function renderTodo(t) {
+      const li = document.createElement('li');
+      if (t.done) li.classList.add('done');
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = t.done;
+      check.setAttribute('aria-label', 'Erledigt');
+      check.addEventListener('change', () => send('/todos/' + t.id, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ done: check.checked })
+      }));
+
+      const label = document.createElement('span');
+      label.textContent = t.text;
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Löschen';
+      remove.addEventListener('click', () => send('/todos/' + t.id, { method: 'DELETE' }));
+
+      li.append(check, label, remove);
+      return li;
+    }
+
     async function load() {
       try {
         const res = await fetch('/todos');
         if (!res.ok) throw new Error();
         const todos = await res.json();
-        list.replaceChildren(...todos.map(t => {
-          const li = document.createElement('li');
-          li.textContent = t.text;
-          return li;
-        }));
+        list.replaceChildren(...todos.map(renderTodo));
         setStatus(todos.length ? '' : 'Noch keine Aufgaben. Trage oben die erste ein.', false);
       } catch {
         setStatus('Die Liste konnte nicht geladen werden.', true);
