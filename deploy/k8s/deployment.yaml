@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: europe-west3-docker.pkg.dev/einf-cloud-computing/todo-repo/todo-app:v2
+          image: europe-west3-docker.pkg.dev/einf-cloud-computing/todo-repo/todo-app:v6
           ports:
             - containerPort: 8080
 
